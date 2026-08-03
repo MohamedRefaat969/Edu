@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "buildCommand": "pnpm install --frozen-lockfile && pnpm run build:client",
+  "outputDirectory": "dist/spa",
+  "framework": "vite",
+  "functions": {
+    "api/index.ts": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/uploads/(.*)", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "env": {
+    "VITE_PUBLIC_BUILDER_KEY": "",
+    "PING_MESSAGE": "ping pong",
+    "AI_API_KEY": "",
+    "GEMINI_API_KEY": "",
+    "HF_API_KEY": "",
+    "GOOGLE_CLIENT_ID": "",
+    "VITE_GOOGLE_CLIENT_ID": ""
+  }
+}
