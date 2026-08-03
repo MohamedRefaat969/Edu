@@ -1,0 +1,39 @@
+﻿# Dependencies & build artifacts
+node_modules
+dist
+
+# Logs
+logs
+*.log
+npm-debug.log*
+server_err.log
+server_out.log
+
+# IDE & editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temp/test files
+tmp-test.mjs
+package - Copy (2).json
+package-lock - Copy (2).json
+pnpm-lock - Copy (2).yaml
+netlify - Copy (2).toml
+postcss.config - Copy (2).js
+tailwind.config - Copy (2).ts
+index - Copy.html
+
+# Upload directory (runtime generated)
+uploads/
+
+# Firebase
+firebase-service-account.json
+
+# Study materials (not part of app)
+m/
