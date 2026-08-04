@@ -2,11 +2,11 @@ import { RequestHandler } from "express";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
-import { db } from "../lib/firebase";
-import { processVideo } from "../lib/video-processor";
+import { db } from "../lib/firebase.js";
+import { processVideo } from "../lib/video-processor.js";
+import { videosDir as videoDir, ensureDir } from "../lib/paths.js";
 
-const videoDir = path.resolve("uploads/videos");
-if (!fs.existsSync(videoDir)) fs.mkdirSync(videoDir, { recursive: true });
+ensureDir(videoDir);
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, videoDir),
@@ -57,16 +57,18 @@ export const handleVideoUpload: RequestHandler = async (req, res) => {
 
   const docRef = await db.collection("videos").add(videoData);
 
-  processVideo(videoId, req.file.path).then(async (result) => {
-    await docRef.update({
-      processingStatus: result.status,
-      masterPlaylist: result.masterPlaylist,
-      thumbnail: result.thumbnail,
-      resolutions: result.resolutions,
-      sourceWidth: result.sourceWidth,
-      sourceHeight: result.sourceHeight,
-    });
-  });
+  processVideo(videoId, req.file.path)
+    .then(async (result) => {
+      await docRef.update({
+        processingStatus: result.status,
+        masterPlaylist: result.masterPlaylist,
+        thumbnail: result.thumbnail,
+        resolutions: result.resolutions,
+        sourceWidth: result.sourceWidth,
+        sourceHeight: result.sourceHeight,
+      });
+    })
+    .catch((err) => console.warn("Video processing failed:", (err as Error)?.message || err));
 
   res.status(201).json({
     success: true,
@@ -100,7 +102,7 @@ export const handleVideoDelete: RequestHandler = async (req, res) => {
 
   const storedName = data.storedName as string;
   if (storedName) {
-    const filePath = path.resolve(videoDir, storedName);
+    const filePath = path.join(videoDir, storedName);
     if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
   }
 

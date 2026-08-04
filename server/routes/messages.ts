@@ -1,7 +1,7 @@
 import { RequestHandler } from "express";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
 import { FieldValue } from "firebase-admin/firestore";
-import { recordActivity } from "../lib/activity";
+import { recordActivity } from "../lib/activity.js";
 
 function getConversationId(email1: string, email2: string) {
   const sorted = [email1.toLowerCase().trim(), email2.toLowerCase().trim()].sort();

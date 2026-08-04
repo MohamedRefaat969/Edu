@@ -1,5 +1,5 @@
 import { RequestHandler } from "express";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
 
 export const handleSearch: RequestHandler = async (req, res) => {
   const q = (req.query.q as string || "").toLowerCase().trim();

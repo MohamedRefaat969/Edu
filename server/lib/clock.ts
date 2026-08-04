@@ -38,7 +38,7 @@ export function patchClock(offsetMs: number): void {
       if (args.length === 0) {
         return new RealDate(realNow());
       }
-      return new RealDate(...args);
+      return Reflect.construct(RealDate, args);
     }
     return new RealDate(realNow()).toString();
   }

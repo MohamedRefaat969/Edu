@@ -1,7 +1,7 @@
 import { RequestHandler } from "express";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
 import { FieldValue } from "firebase-admin/firestore";
-import { recordActivity } from "../lib/activity";
+import { recordActivity } from "../lib/activity.js";
 
 export const getStudentAssignments: RequestHandler = async (req, res) => {
   try {

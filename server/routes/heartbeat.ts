@@ -1,6 +1,6 @@
 import { RequestHandler } from "express";
-import { recordActivity } from "../lib/activity";
-import { db } from "../lib/firebase";
+import { recordActivity } from "../lib/activity.js";
+import { db } from "../lib/firebase.js";
 import { FieldValue } from "firebase-admin/firestore";
 
 export const handleHeartbeat: RequestHandler = async (req, res) => {

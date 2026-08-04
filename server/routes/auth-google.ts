@@ -1,6 +1,6 @@
 import { RequestHandler } from "express";
 import crypto from "crypto";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
 
 const GOOGLE_USER_MAP: Record<string, { role: string; displayName: string }> = {};
 

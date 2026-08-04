@@ -1,4 +1,4 @@
-import { db } from "./firebase";
+import { db } from "./firebase.js";
 
 const COLORS = [
   "hsl(25, 95%, 53%)",

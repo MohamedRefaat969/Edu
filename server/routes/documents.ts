@@ -2,10 +2,14 @@ import { RequestHandler } from "express";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
+import { uploadsDir, ensureDir } from "../lib/paths.js";
 
 const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, "uploads/"),
+  destination: (_req, _file, cb) => {
+    ensureDir(uploadsDir);
+    cb(null, uploadsDir);
+  },
   filename: (_req, file, cb) =>
     cb(null, Date.now() + "-" + file.originalname),
 });

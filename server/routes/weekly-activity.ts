@@ -1,6 +1,6 @@
 import { RequestHandler } from "express";
-import { db } from "../lib/firebase";
-import { getWeekKey } from "../lib/activity";
+import { db } from "../lib/firebase.js";
+import { getWeekKey } from "../lib/activity.js";
 
 export const getWeeklyActivity: RequestHandler = async (req, res) => {
   try {

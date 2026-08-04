@@ -1,5 +1,5 @@
 import { RequestHandler } from "express";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
 
 const KNOWN_GENDERS: Record<string, string> = {
   "admin@edulog.com": "male",

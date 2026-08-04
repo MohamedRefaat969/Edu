@@ -1,5 +1,5 @@
 import { RequestHandler } from "express";
-import { ChatRequest, ChatResponse } from "../../shared/api";
+import type { ChatRequest, ChatResponse } from "../../shared/api.js";
 
 const OPENROUTER_API = "https://openrouter.ai/api/v1/chat/completions";
 const HF_API = "https://router.huggingface.co/v1/chat/completions";

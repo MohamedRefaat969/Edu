@@ -1,29 +1,29 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import path from "path";
-import { handleDemo } from "./routes/demo";
-import { handleChat, handleTranslate } from "./routes/ai";
-import { getDocuments, getDocument, handleUpload, deleteDocument, updateDocumentStatus, upload } from "./routes/documents";
-import { getClasses, getClass, createClass, deleteClass } from "./routes/classes";
-import { getBookmarks, addBookmark, deleteBookmark } from "./routes/bookmarks";
-import { handleLogin, handleLogout, handleRegister, requireAuth } from "./routes/auth";
-import { handleGoogleLogin } from "./routes/auth-google";
-import { getConversations, getConversationMessages, sendMessage } from "./routes/messages";
-import { getStats } from "./routes/stats";
-import { handleVideoUpload, getVideos, getMyVideoCount, handleVideoDelete, upload as videoUpload } from "./routes/videos";
-import { getStudentAssignments, updateStudentAssignmentStatus, getPendingCount } from "./routes/student-assignments";
-import { handleSearch } from "./routes/search";
-import { getActivities, addActivity, deleteActivity } from "./routes/activities";
-import { requireAdmin, listUsers, addUser, deleteUser } from "./routes/admin-users";
-import { getStudentActivity } from "./routes/student-activity";
-import { getWeeklyActivity } from "./routes/weekly-activity";
-import { getMyPerformance } from "./routes/my-performance";
-import { handleHeartbeat } from "./routes/heartbeat";
-import { getPoints } from "./routes/points";
-import { getProgress, updateProgress } from "./routes/progress";
-import { getLeaderboard } from "./routes/leaderboard";
-import { seedFirestore } from "./lib/seed";
+import { handleDemo } from "./routes/demo.js";
+import { handleChat, handleTranslate } from "./routes/ai.js";
+import { getDocuments, getDocument, handleUpload, deleteDocument, updateDocumentStatus, upload } from "./routes/documents.js";
+import { getClasses, getClass, createClass, deleteClass } from "./routes/classes.js";
+import { getBookmarks, addBookmark, deleteBookmark } from "./routes/bookmarks.js";
+import { handleLogin, handleLogout, handleRegister, requireAuth } from "./routes/auth.js";
+import { handleGoogleLogin } from "./routes/auth-google.js";
+import { getConversations, getConversationMessages, sendMessage } from "./routes/messages.js";
+import { getStats } from "./routes/stats.js";
+import { handleVideoUpload, getVideos, getMyVideoCount, handleVideoDelete, upload as videoUpload } from "./routes/videos.js";
+import { getStudentAssignments, updateStudentAssignmentStatus, getPendingCount } from "./routes/student-assignments.js";
+import { handleSearch } from "./routes/search.js";
+import { getActivities, addActivity, deleteActivity } from "./routes/activities.js";
+import { requireAdmin, listUsers, addUser, deleteUser } from "./routes/admin-users.js";
+import { getStudentActivity } from "./routes/student-activity.js";
+import { getWeeklyActivity } from "./routes/weekly-activity.js";
+import { getMyPerformance } from "./routes/my-performance.js";
+import { handleHeartbeat } from "./routes/heartbeat.js";
+import { getPoints } from "./routes/points.js";
+import { getProgress, updateProgress } from "./routes/progress.js";
+import { getLeaderboard } from "./routes/leaderboard.js";
+import { seedFirestore } from "./lib/seed.js";
+import { uploadsDir } from "./lib/paths.js";
 
 export function createServer() {
   const app = express();
@@ -31,7 +31,7 @@ export function createServer() {
   app.use(cors());
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ extended: true, limit: "50mb" }));
-  app.use("/uploads", express.static(path.resolve("uploads")));
+  app.use("/uploads", express.static(uploadsDir));
 
   app.get("/api/ping", (_req, res) => {
     const ping = process.env.PING_MESSAGE ?? "ping";

@@ -1,11 +1,40 @@
 import ffmpeg from "fluent-ffmpeg";
-import ffmpegInstaller from "@ffmpeg-installer/ffmpeg";
-import ffprobeInstaller from "@ffprobe-installer/ffprobe";
 import path from "path";
 import fs from "fs";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
+import { videosDir } from "./paths.js";
 
-ffmpeg.setFfmpegPath(ffmpegInstaller.path);
-ffmpeg.setFfprobePath(ffprobeInstaller.path);
+let ffmpegReady: boolean | null = null;
+
+function resolveInstallerPath(pkg: "ffmpeg" | "ffprobe"): string | null {
+  try {
+    const req = createRequire(pathToFileURL(import.meta.url).href);
+    const spec = "@" + pkg + "-installer/" + pkg;
+    const mod = req(spec) as { path?: string } | undefined;
+    return mod && typeof mod.path === "string" ? mod.path : null;
+  } catch {
+    return null;
+  }
+}
+
+function configureFfmpeg(): boolean {
+  if (ffmpegReady !== null) return ffmpegReady;
+  try {
+    const ffmpegBin = resolveInstallerPath("ffmpeg");
+    if (!ffmpegBin) {
+      ffmpegReady = false;
+      return false;
+    }
+    ffmpeg.setFfmpegPath(ffmpegBin);
+    const ffprobeBin = resolveInstallerPath("ffprobe");
+    if (ffprobeBin) ffmpeg.setFfprobePath(ffprobeBin);
+    ffmpegReady = true;
+  } catch {
+    ffmpegReady = false;
+  }
+  return ffmpegReady;
+}
 
 const RESOLUTIONS = [
   { label: "360p", width: 640, height: 360, bitrate: "500k", audioBitrate: "64k" },
@@ -18,6 +47,10 @@ const RESOLUTIONS = [
 
 function getSourceResolution(inputPath: string): Promise<{ width: number; height: number }> {
   return new Promise((resolve, reject) => {
+    if (!configureFfmpeg()) {
+      reject(new Error("ffmpeg is not available in this environment"));
+      return;
+    }
     ffmpeg.ffprobe(inputPath, (err, data) => {
       if (err) return reject(err);
       const stream = data.streams.find((s) => s.codec_type === "video");
@@ -99,7 +132,7 @@ export interface ProcessedVideo {
 }
 
 export async function processVideo(videoId: string, inputPath: string): Promise<ProcessedVideo> {
-  const outputDir = path.resolve(`uploads/videos/${videoId}`);
+  const outputDir = path.join(videosDir, videoId);
   if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
 
   try {

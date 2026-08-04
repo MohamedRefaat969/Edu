@@ -1,5 +1,5 @@
 import { RequestHandler } from "express";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
 
 export const requireAdmin: RequestHandler = async (req, res, next) => {
   const user = (req as any).user as { role: string; displayName: string; email: string };

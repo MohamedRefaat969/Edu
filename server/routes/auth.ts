@@ -1,7 +1,7 @@
 import { RequestHandler } from "express";
 import crypto from "crypto";
-import { db } from "../lib/firebase";
-import { recordActivity } from "../lib/activity";
+import { db } from "../lib/firebase.js";
+import { recordActivity } from "../lib/activity.js";
 
 export async function getSession(token: string) {
   const snap = await db.collection("sessions").doc(token).get();

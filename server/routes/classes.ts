@@ -1,5 +1,5 @@
 import { RequestHandler } from "express";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
 
 export const getClasses: RequestHandler = async (_req, res) => {
   const snap = await db.collection("classes").get();

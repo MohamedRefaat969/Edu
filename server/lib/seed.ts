@@ -1,6 +1,8 @@
 import path from "path";
-import { db } from "./firebase";
-import { processVideo } from "./video-processor";
+import fs from "fs";
+import { db } from "./firebase.js";
+import { processVideo } from "./video-processor.js";
+import { videosDir } from "./paths.js";
 
 const USERS = [
   { email: "admin@edulog.com", password: "admin123", role: "admin", displayName: "Admin User", gender: "male" },
@@ -106,16 +108,20 @@ async function ensureTestVideo() {
     sourceHeight: 0,
   });
 
-  processVideo(videoId, path.resolve("uploads/videos/test-4k.mp4")).then(async (result) => {
-    await docRef.update({
-      processingStatus: result.status,
-      masterPlaylist: result.masterPlaylist,
-      thumbnail: result.thumbnail,
-      resolutions: result.resolutions,
-      sourceWidth: result.sourceWidth,
-      sourceHeight: result.sourceHeight,
-    });
-  });
+  const testVideoPath = path.join(videosDir, "test-4k.mp4");
+  if (!fs.existsSync(testVideoPath)) return;
+  processVideo(videoId, testVideoPath)
+    .then(async (result) => {
+      await docRef.update({
+        processingStatus: result.status,
+        masterPlaylist: result.masterPlaylist,
+        thumbnail: result.thumbnail,
+        resolutions: result.resolutions,
+        sourceWidth: result.sourceWidth,
+        sourceHeight: result.sourceHeight,
+      });
+    })
+    .catch((err) => console.warn("Test video processing failed:", (err as Error)?.message || err));
 }
 
 async function seedVideos() {

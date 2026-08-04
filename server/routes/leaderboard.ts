@@ -1,5 +1,5 @@
 import { RequestHandler } from "express";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
 
 export const getLeaderboard: RequestHandler = async (_req, res) => {
   try {

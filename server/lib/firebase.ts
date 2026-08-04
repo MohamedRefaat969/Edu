@@ -3,7 +3,7 @@ import { getFirestore } from "firebase-admin/firestore";
 import { getAuth } from "firebase-admin/auth";
 import { readFileSync } from "fs";
 import { resolve } from "path";
-import { ensureClockCorrect } from "./clock";
+import { ensureClockCorrect } from "./clock.js";
 
 ensureClockCorrect().catch(() => {});
 

@@ -1,7 +1,7 @@
 import path from "path";
-import { createServer } from "./index";
+import { createServer } from "./index.js";
 import * as express from "express";
-import { ensureClockCorrect } from "./lib/clock";
+import { ensureClockCorrect } from "./lib/clock.js";
 
 // Prevent crash from Firestore quota errors
 process.on("unhandledRejection", (err) => {

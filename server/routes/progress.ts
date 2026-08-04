@@ -1,5 +1,5 @@
 import { RequestHandler } from "express";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
 
 const subjects = [
   { id: "tcs", name: "TCS", chapter: "Chapter 1", total: 8, color: "hsl(25, 95%, 53%)", link: "/m/TCS/index.html" },

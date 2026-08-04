@@ -1,5 +1,5 @@
 import { RequestHandler } from "express";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase.js";
 
 export const getBookmarks: RequestHandler = async (_req, res) => {
   const snap = await db.collection("bookmarks").orderBy("createdAt", "desc").get();

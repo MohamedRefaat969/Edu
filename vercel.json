@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "buildCommand": "npm install && npm run build:client",
+  "buildCommand": "npm install && node scripts/bundle-api.mjs && npm run build:client",
   "outputDirectory": "dist/spa",
   "framework": "vite",
   "functions": {
-    "api/index.ts": {
+    "api/index.js": {
       "maxDuration": 30
     }
   },
